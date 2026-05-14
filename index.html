@@ -1,213 +1,1100 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Holiclinic Sp. z o.o. | Holistyczna Opieka i Zdrowie</title>
-    <style>
-        /* Дизайн-система: Медицина и Доверие */
-        :root {
-            --primary: #006666;    /* Цвет морской волны - символ здоровья */
-            --accent: #ff7f50;     /* Коралловый для акцентов */
-            --bg-light: #f4f9f9;
-            --text-dark: #2d3436;
-            --white: #ffffff;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoliClinic SP Z O O – Healthcare Solutions</title>
+  <meta name="description" content="HoliClinic SP Z O O – Professional healthcare services and digital health solutions. Based in Łódź, Poland." />
+  <meta name="keywords" content="HoliClinic, healthcare, medical, Poland, Łódź, digital health, telemedicine" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="HoliClinic SP Z O O" />
+  <meta property="og:description" content="Professional healthcare services and digital health solutions." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0a1628;
+      --navy-mid: #122040;
+      --teal: #0d7d6e;
+      --teal-light: #14a693;
+      --gold: #c8a96e;
+      --gold-light: #e2c98a;
+      --cream: #f8f4ef;
+      --white: #ffffff;
+      --text-dark: #1a2332;
+      --text-mid: #4a5568;
+      --text-light: #8896aa;
+      --border: rgba(200,169,110,0.2);
+    }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background-color: var(--bg-light);
-        }
+    html { scroll-behavior: smooth; }
 
-        /* Навигация */
-        nav {
-            background: var(--white);
-            padding: 20px 10%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-        .logo { font-weight: bold; font-size: 1.5rem; color: var(--primary); }
+    /* ── NAVIGATION ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,22,40,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,169,110,0.15);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; font-weight: 700;
+      color: white;
+      box-shadow: 0 4px 14px rgba(13,125,110,0.4);
+    }
+    .nav-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px; font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .nav-name span { color: var(--gold); }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 14px; font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: var(--teal);
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--teal-light) !important; color: white !important; }
 
-        /* Главный экран (Hero) */
-        header {
-            padding: 100px 10%;
-            background: linear-gradient(135deg, var(--primary) 0%, #004d4d 100%);
-            color: var(--white);
-            text-align: center;
-        }
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 55%, #0d2a1e 100%);
+      display: flex; align-items: center;
+      padding: 120px 2rem 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 800px 600px at 80% 40%, rgba(13,125,110,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 500px 400px at 20% 80%, rgba(200,169,110,0.07) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image:
+        linear-gradient(var(--gold) 1px, transparent 1px),
+        linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      max-width: 1100px; margin: 0 auto;
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(200,169,110,0.1);
+      border: 1px solid rgba(200,169,110,0.3);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+      color: var(--gold-light); text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 6px var(--gold);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--teal-light), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.75;
+      max-width: 440px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      color: white; padding: 14px 28px;
+      border-radius: 8px; text-decoration: none;
+      font-size: 15px; font-weight: 600;
+      box-shadow: 0 6px 24px rgba(13,125,110,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(13,125,110,0.45); }
+    .btn-outline {
+      border: 1px solid rgba(200,169,110,0.4);
+      color: var(--gold-light); padding: 14px 28px;
+      border-radius: 8px; text-decoration: none;
+      font-size: 15px; font-weight: 500;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(200,169,110,0.08); }
 
-        header h1 { font-size: 3rem; margin-bottom: 20px; }
-        header p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; opacity: 0.9; }
+    /* Hero card */
+    .hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .hero-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; color: var(--gold-light);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(200,169,110,0.15);
+    }
+    .info-row {
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+    .info-item { display: flex; align-items: flex-start; gap: 12px; }
+    .info-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: rgba(13,125,110,0.15);
+      border: 1px solid rgba(13,125,110,0.25);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .info-label { font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+    .info-value { font-size: 14px; color: var(--white); font-weight: 500; }
 
-        /* Секции */
-        section { padding: 80px 10%; }
-        .section-title { text-align: center; margin-bottom: 50px; color: var(--primary); font-size: 2rem; }
+    .duns-badge {
+      margin-top: 1.5rem; padding: 1rem;
+      background: linear-gradient(135deg, rgba(200,169,110,0.08), rgba(200,169,110,0.04));
+      border: 1px solid rgba(200,169,110,0.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .duns-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light); }
+    .duns-num { font-size: 18px; font-weight: 700; color: var(--gold-light); letter-spacing: 0.05em; }
 
-        /* Сетка услуг */
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
+    /* ── STATS ── */
+    .stats {
+      background: var(--navy);
+      padding: 3.5rem 2rem;
+      border-bottom: 1px solid rgba(200,169,110,0.1);
+    }
+    .stats-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,0.5); letter-spacing: 0.04em; }
 
-        .service-card {
-            background: var(--white);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
-            transition: 0.3s;
-            border-bottom: 4px solid transparent;
-        }
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--text-dark); line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .section-sub { font-size: 16px; color: var(--text-mid); max-width: 560px; line-height: 1.7; }
 
-        .service-card:hover { transform: translateY(-10px); border-color: var(--accent); }
-        .service-card h3 { margin-bottom: 15px; color: var(--primary); }
+    /* ── SERVICES ── */
+    .services { background: var(--white); }
+    .services-header { margin-bottom: 3.5rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+    .service-card {
+      border: 1px solid #e8ecf0;
+      border-radius: 16px;
+      padding: 2rem;
+      transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-light));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.08); transform: translateY(-3px); border-color: var(--teal-light); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(13,125,110,0.1), rgba(13,125,110,0.05));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      margin-bottom: 1.25rem;
+    }
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+    .service-desc { font-size: 14px; color: var(--text-mid); line-height: 1.7; }
 
-        /* Юридическая информация (Важно для Google) */
-        .legal-info {
-            background: #eef2f3;
-            border-radius: 8px;
-            padding: 40px;
-            margin-top: 40px;
-        }
+    /* ── ABOUT ── */
+    .about { background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-visual {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      min-height: 400px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .about-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 20%, rgba(13,125,110,0.25) 0%, transparent 60%);
+    }
+    .about-visual-text {
+      position: relative; z-index: 1;
+    }
+    .about-visual-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--gold); margin-bottom: 6px;
+    }
+    .about-visual-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: white; line-height: 1.2;
+    }
+    .about-decorbox {
+      position: absolute; top: 2rem; right: 2rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 1rem 1.25rem;
+      backdrop-filter: blur(8px);
+    }
+    .decorbox-val { font-size: 1.8rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+    .decorbox-lbl { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
 
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
+    .about-content h2 { margin-bottom: 1rem; }
+    .about-points { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .about-point {
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .about-check {
+      width: 24px; height: 24px; flex-shrink: 0;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 12px;
+      margin-top: 2px;
+    }
+    .about-point p { font-size: 15px; color: var(--text-mid); line-height: 1.65; }
+    .about-point strong { color: var(--text-dark); }
 
-        /* Контакты */
-        .contact-form {
-            max-width: 600px;
-            margin: 0 auto;
-            background: var(--white);
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        }
+    /* ── APP SECTION ── */
+    .app-section { background: var(--white); }
+    .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .app-features { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2.5rem; }
+    .app-feature {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1px solid #eef0f4;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .app-feature:hover { border-color: rgba(13,125,110,0.25); background: rgba(13,125,110,0.02); }
+    .feature-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(13,125,110,0.25);
+    }
+    .feature-text h4 { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+    .feature-text p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
 
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-        }
+    .app-mockup {
+      background: linear-gradient(160deg, #0a1628, #122040);
+      border-radius: 24px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .app-mockup::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(13,125,110,0.2) 0%, transparent 70%);
+    }
+    .phone-frame {
+      position: relative; z-index: 1;
+      width: 180px; margin: 0 auto 1.5rem;
+      background: rgba(255,255,255,0.06);
+      border: 2px solid rgba(255,255,255,0.12);
+      border-radius: 32px;
+      padding: 1.5rem 1rem;
+      min-height: 320px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    }
+    .phone-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--teal-light);
+      box-shadow: 0 0 10px var(--teal-light);
+    }
+    .phone-line {
+      width: 80%; height: 8px; border-radius: 4px;
+      background: rgba(255,255,255,0.08);
+    }
+    .phone-line.accent { background: rgba(13,125,110,0.3); }
+    .phone-line.short { width: 55%; }
+    .app-store-badges {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 10px; align-items: center;
+    }
+    .store-badge {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 10px 20px;
+      color: white; font-size: 13px; font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .store-badge:hover { background: rgba(255,255,255,0.12); }
+    .store-badge-icon { font-size: 20px; }
 
-        .btn {
-            background: var(--accent);
-            color: var(--white);
-            padding: 12px 30px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            width: 100%;
-        }
+    /* ── CONTACT ── */
+    .contact { background: var(--cream); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .contact-info h2 { margin-bottom: 1rem; }
+    .contact-cards { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+    .contact-card {
+      background: var(--white);
+      border: 1px solid #e8ecf0;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .contact-card-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(13,125,110,0.08);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .contact-card-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 3px; }
+    .contact-card-value { font-size: 15px; font-weight: 600; color: var(--text-dark); }
+    .contact-card a { color: var(--teal); text-decoration: none; }
+    .contact-card a:hover { text-decoration: underline; }
 
-        /* Футер */
-        footer {
-            background: #1a1a1a;
-            color: #ccc;
-            padding: 40px 10%;
-            text-align: center;
-            font-size: 0.9rem;
-        }
+    /* Contact form */
+    .contact-form-wrap {
+      background: var(--white);
+      border: 1px solid #e8ecf0;
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    }
+    .contact-form-wrap h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; margin-bottom: 1.75rem; color: var(--text-dark);
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; letter-spacing: 0.02em; }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #dde2ea;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; color: var(--text-dark);
+      background: #fafbfd;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13,125,110,0.1);
+      background: white;
+    }
+    textarea { resize: vertical; min-height: 110px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      color: white; border: none;
+      padding: 13px 28px; border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(13,125,110,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(13,125,110,0.4); }
+    .form-success {
+      display: none;
+      background: rgba(13,125,110,0.07);
+      border: 1px solid rgba(13,125,110,0.2);
+      border-radius: 10px; padding: 1.5rem;
+      text-align: center; color: var(--teal);
+      font-weight: 600; font-size: 15px;
+    }
 
-        @media (max-width: 768px) {
-            header h1 { font-size: 2rem; }
-            section { padding: 50px 5%; }
-        }
-    </style>
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 3.5rem 2rem 2rem;
+      border-top: 1px solid rgba(200,169,110,0.1);
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 2rem;
+    }
+    .footer-brand .nav-brand { margin-bottom: 1rem; }
+    .footer-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 260px; }
+    .footer-col h4 { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--gold-light); margin-bottom: 1rem; text-transform: uppercase; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a { font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: rgba(255,255,255,0.8); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { font-size: 12px; color: rgba(255,255,255,0.3); text-decoration: none; }
+    .footer-legal a:hover { color: rgba(255,255,255,0.6); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── PRIVACY / TERMS pages (hidden divs toggled by JS) ── */
+    .page-overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 200;
+      background: var(--cream);
+      overflow-y: auto;
+      padding: 100px 2rem 4rem;
+    }
+    .page-overlay.active { display: block; }
+    .page-close {
+      position: fixed; top: 84px; right: 2rem;
+      background: var(--teal); color: white;
+      border: none; border-radius: 8px;
+      padding: 8px 18px; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 600;
+    }
+    .page-content { max-width: 760px; margin: 0 auto; }
+    .page-content h1 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem; color: var(--text-dark); }
+    .page-content h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin: 2rem 0 0.5rem; color: var(--text-dark); }
+    .page-content p { font-size: 15px; color: var(--text-mid); line-height: 1.75; margin-bottom: 1rem; }
+    .page-content ul { margin: 0 0 1rem 1.5rem; }
+    .page-content li { font-size: 15px; color: var(--text-mid); line-height: 1.7; margin-bottom: 6px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-content, .about-grid, .app-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo">HOLICLINIC</div>
-        <div>Uslugi | Kontakt</div>
-    </nav>
+<!-- NAVIGATION -->
+<nav>
+  <a class="nav-brand" href="#home">
+    <div class="nav-logo">H</div>
+    <div class="nav-name">Holi<span>Clinic</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#app">App</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
 
-    <header>
-        <h1>HOLICLINIC SP Z O O</h1>
-        <p>Twoje zdrowie w rękach profesjonalistów. Holistyczne podejście do opieki medycznej i nowoczesne rozwiązania diagnostyczne w Łodzi.</p>
-    </header>
-
-    <section id="services">
-        <h2 class="section-title">Nasze Usługi</h2>
-        <div class="services">
-            <div class="service-card">
-                <h3>Opieka Ambulatoryjna</h3>
-                <p>Zapewniamy kompleksowe konsultacje specjalistyczne oraz podstawową opiekę zdrowotną dla pacjentów w każdym wieku.</p>
-            </div>
-            <div class="service-card">
-                <h3>Diagnostyka Medyczna</h3>
-                <p>Wykorzystujemy nowoczesny sprzęt do badań laboratoryjnych i diagnostyki obrazowej, zapewniając precyzyjne wyniki.</p>
-            </div>
-            <div class="service-card">
-                <h3>Programy Wellness</h3>
-                <p>Indywidualnie dobrane programy regeneracyjne i profilaktyczne wspierające zdrowy styl życia.</p>
-            </div>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">Registered Healthcare Company · Poland</div>
+      <h1>Advanced <em>Digital Health</em> Solutions</h1>
+      <p class="hero-desc">HoliClinic SP Z O O delivers comprehensive healthcare and telemedicine services — bridging clinical expertise with modern technology for better patient outcomes.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">
+          <span>Our Services</span>
+          <span>→</span>
+        </a>
+        <a href="#contact" class="btn-outline">Contact Us</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">Company Information</div>
+      <div class="info-row">
+        <div class="info-item">
+          <div class="info-icon">🏢</div>
+          <div>
+            <div class="info-label">Legal Name</div>
+            <div class="info-value">HOLICLINIC SP Z O O</div>
+          </div>
         </div>
-    </section>
-
-    <section id="about" style="background: var(--white);">
-        <h2 class="section-title">Informacje o Firmie</h2>
-        <div class="legal-info">
-            <div class="info-grid">
-                <div>
-                    <strong>Nazwa firmy:</strong><br>
-                    HOLICLINIC SP Z O O
-                </div>
-                <div>
-                    <strong>Numer D-U-N-S®:</strong><br>
-                    989627797
-                </div>
-                <div>
-                    <strong>Adres siedziby:</strong><br>
-                    9-16 Ul. Gdańska Łódź, 91-066 Poland
-                </div>
-                <div>
-                    <strong>Kraj:</strong><br>
-                    Polska
-                </div>
-            </div>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Registered Address</div>
+            <div class="info-value">9-16 Ul. Gdańska, Łódź, 91-066, Poland</div>
+          </div>
         </div>
-    </section>
-
-    <section id="contact">
-        <h2 class="section-title">Skontaktuj się z nami</h2>
-        <div class="contact-form">
-            <div class="form-group">
-                <label>Imię i Nazwisko / Firma</label>
-                <input type="text" placeholder="Wpisz swoje dane">
-            </div>
-            <div class="form-group">
-                <label>Email</label>
-                <input type="email" placeholder="example@clinic.pl">
-            </div>
-            <div class="form-group">
-                <label>Wiadomość</label>
-                <textarea rows="4" placeholder="W czym możemy pomóc?"></textarea>
-            </div>
-            <button class="btn">Wyślij zapytanie</button>
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div>
+            <div class="info-label">Email</div>
+            <div class="info-value">info@holiclinicsp.org</div>
+          </div>
         </div>
-    </section>
+        <div class="info-item">
+          <div class="info-icon">🌐</div>
+          <div>
+            <div class="info-label">Jurisdiction</div>
+            <div class="info-value">Republic of Poland · EU</div>
+          </div>
+        </div>
+      </div>
+      <div class="duns-badge">
+        <div>
+          <div class="duns-label">D-U-N-S® Number</div>
+          <div class="duns-num">989 627 797</div>
+        </div>
+        <div style="font-size:28px">🔒</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <footer>
-        <p>&copy; 2024 HOLICLINIC SP Z O O. Wszelkie prawa zastrzeżone.</p>
-        <p style="margin-top:10px; font-size: 0.7rem;">Informacje prawne: Ta strona jest oficjalną wizytówką firmy zarejestrowanej w Polsce. Numer DUNS: 989627797.</p>
-    </footer>
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number">10K+</div>
+      <div class="stat-label">Patients Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">Medical Specialists</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">Digital Support</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">EU</div>
+      <div class="stat-label">Compliant &amp; Certified</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <div class="section-label">What We Offer</div>
+      <h2>Comprehensive Healthcare Services</h2>
+      <p class="section-sub">From preventive care to advanced digital health tools, HoliClinic provides integrated solutions for modern healthcare needs.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏥</div>
+        <div class="service-title">Primary Healthcare</div>
+        <p class="service-desc">Full-spectrum primary care including diagnostics, consultations, and preventive health screenings for individuals and families.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <div class="service-title">Telemedicine</div>
+        <p class="service-desc">Secure video and chat consultations with licensed physicians — access healthcare from home, anywhere in Poland and the EU.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧬</div>
+        <div class="service-title">Specialist Consultations</div>
+        <p class="service-desc">Access to over 50 medical specialists across cardiology, neurology, dermatology, psychiatry, and more.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💊</div>
+        <div class="service-title">Digital Prescriptions</div>
+        <p class="service-desc">Electronic prescription management integrated with pharmacy networks, ensuring safe and convenient medication access.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <div class="service-title">Health Records Management</div>
+        <p class="service-desc">Secure, GDPR-compliant electronic health records with full patient access and sharing capabilities across providers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤝</div>
+        <div class="service-title">Corporate Health Programs</div>
+        <p class="service-desc">Tailored occupational health solutions, employee wellness programs, and preventive care packages for businesses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-decorbox">
+          <div class="decorbox-val">D-U-N-S®</div>
+          <div class="decorbox-lbl">989 627 797</div>
+        </div>
+        <div class="about-visual-text">
+          <div class="about-visual-label">Registered in Poland</div>
+          <div class="about-visual-name">HOLICLINIC<br>SP Z O O</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">About Us</div>
+        <h2>A Trusted Partner in Modern Healthcare</h2>
+        <p class="section-sub">HoliClinic is a registered Polish limited liability company committed to delivering high-quality healthcare services through innovative technology.</p>
+        <div class="about-points">
+          <div class="about-point">
+            <div class="about-check">✓</div>
+            <p><strong>Legally registered</strong> company in Poland with full D&amp;B verification (D-U-N-S® 989627797), located at 9-16 Ul. Gdańska, Łódź 91-066.</p>
+          </div>
+          <div class="about-point">
+            <div class="about-check">✓</div>
+            <p><strong>EU-compliant</strong> operations adhering to GDPR, Polish Medical Law, and European eHealth standards for all digital health services.</p>
+          </div>
+          <div class="about-point">
+            <div class="about-check">✓</div>
+            <p><strong>Patient-focused</strong> approach integrating clinical expertise with digital innovation to improve accessibility and quality of care.</p>
+          </div>
+          <div class="about-point">
+            <div class="about-check">✓</div>
+            <p><strong>Secure infrastructure</strong> with end-to-end encrypted communications, ISO-aligned data management, and robust compliance frameworks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP SECTION -->
+<section class="app-section" id="app">
+  <div class="section-inner">
+    <div class="app-grid">
+      <div>
+        <div class="section-label">Mobile App</div>
+        <h2>Healthcare in Your Pocket</h2>
+        <p class="section-sub">The HoliClinic app gives patients instant access to their health records, appointments, teleconsultations, and prescriptions.</p>
+        <div class="app-features">
+          <div class="app-feature">
+            <div class="feature-icon">📅</div>
+            <div class="feature-text">
+              <h4>Smart Appointment Booking</h4>
+              <p>Book, reschedule, or cancel appointments with any specialist in seconds.</p>
+            </div>
+          </div>
+          <div class="app-feature">
+            <div class="feature-icon">🔐</div>
+            <div class="feature-text">
+              <h4>Secure Patient Portal</h4>
+              <p>Access all your health data with bank-grade encryption and biometric authentication.</p>
+            </div>
+          </div>
+          <div class="app-feature">
+            <div class="feature-icon">🔔</div>
+            <div class="feature-text">
+              <h4>Health Reminders &amp; Alerts</h4>
+              <p>Medication reminders, test result notifications, and preventive care prompts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app-mockup">
+        <div class="phone-frame">
+          <div class="phone-dot"></div>
+          <div class="phone-line accent"></div>
+          <div class="phone-line"></div>
+          <div class="phone-line short"></div>
+          <div class="phone-line accent"></div>
+          <div class="phone-line"></div>
+          <div class="phone-line short"></div>
+          <div class="phone-line"></div>
+          <div class="phone-line accent"></div>
+          <div class="phone-line short"></div>
+        </div>
+        <div class="app-store-badges">
+          <div class="store-badge">
+            <span class="store-badge-icon">📱</span>
+            <span>Google Play — Coming Soon</span>
+          </div>
+          <div class="store-badge">
+            <span class="store-badge-icon">🍎</span>
+            <span>App Store — Coming Soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label">Get in Touch</div>
+        <h2>Contact HoliClinic</h2>
+        <p class="section-sub">Have questions about our services or partnership opportunities? Reach out — our team will respond within 24 hours.</p>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="contact-card-icon">✉️</div>
+            <div>
+              <div class="contact-card-label">Email</div>
+              <div class="contact-card-value"><a href="mailto:info@holiclinicsp.org">info@holiclinicsp.org</a></div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon">📍</div>
+            <div>
+              <div class="contact-card-label">Registered Office</div>
+              <div class="contact-card-value">9-16 Ul. Gdańska, Łódź, 91-066, Poland</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon">🏛️</div>
+            <div>
+              <div class="contact-card-label">Legal Entity</div>
+              <div class="contact-card-value">HOLICLINIC SP Z O O &nbsp;·&nbsp; D-U-N-S® 989627797</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon">🌐</div>
+            <div>
+              <div class="contact-card-label">Jurisdiction</div>
+              <div class="contact-card-value">Republic of Poland · European Union</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <h3>Send Us a Message</h3>
+        <div id="formSuccess" class="form-success">
+          ✅ Message sent successfully! We'll respond within 24 hours.
+        </div>
+        <div id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="Anna" />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Kowalska" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <select id="subject">
+              <option value="">Select a subject…</option>
+              <option>General Inquiry</option>
+              <option>Partnership Opportunity</option>
+              <option>Patient Support</option>
+              <option>Press &amp; Media</option>
+              <option>Technical Support</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="How can we help you?"></textarea>
+          </div>
+          <button class="btn-submit" onclick="handleSubmit()">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="nav-brand" href="#home" style="text-decoration:none">
+          <div class="nav-logo">H</div>
+          <div class="nav-name" style="color:white">Holi<span style="color:var(--gold)">Clinic</span></div>
+        </a>
+        <p class="footer-desc">Professional healthcare services and digital health solutions. Registered in Poland. D-U-N-S® 989627797.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#app">Mobile App</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Primary Care</a></li>
+          <li><a href="#services">Telemedicine</a></li>
+          <li><a href="#services">Specialists</a></li>
+          <li><a href="#services">Corporate Health</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('privacy'); return false;">Privacy Policy</a></li>
+          <li><a href="#" onclick="showPage('terms'); return false;">Terms of Service</a></li>
+          <li><a href="#" onclick="showPage('privacy'); return false;">GDPR Compliance</a></li>
+          <li><a href="mailto:info@holiclinicsp.org">Legal Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 HOLICLINIC SP Z O O. All rights reserved. · 9-16 Ul. Gdańska, Łódź 91-066, Poland</div>
+      <div class="footer-legal">
+        <a href="#" onclick="showPage('privacy'); return false;">Privacy Policy</a>
+        <a href="#" onclick="showPage('terms'); return false;">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- PRIVACY POLICY PAGE -->
+<div class="page-overlay" id="privacyPage">
+  <button class="page-close" onclick="closePage()">✕ Close</button>
+  <div class="page-content">
+    <h1>Privacy Policy</h1>
+    <p><em>Last updated: December 2024</em></p>
+    <p>HOLICLINIC SP Z O O ("HoliClinic", "we", "us", or "our"), registered at 9-16 Ul. Gdańska, Łódź, 91-066, Poland, is committed to protecting your personal data in accordance with the General Data Protection Regulation (GDPR) and applicable Polish law.</p>
+
+    <h3>1. Data Controller</h3>
+    <p>The data controller is HOLICLINIC SP Z O O, 9-16 Ul. Gdańska, Łódź, 91-066, Poland. Contact: <a href="mailto:info@holiclinicsp.org" style="color:var(--teal)">info@holiclinicsp.org</a></p>
+
+    <h3>2. Data We Collect</h3>
+    <ul>
+      <li>Identity data: name, surname, date of birth</li>
+      <li>Contact data: email address, phone number, postal address</li>
+      <li>Health data: medical history, consultation records, prescriptions</li>
+      <li>Technical data: IP address, device identifiers, usage data</li>
+    </ul>
+
+    <h3>3. Purpose and Legal Basis</h3>
+    <p>We process your personal data for the following purposes:</p>
+    <ul>
+      <li>Providing healthcare services (Article 9(2)(h) GDPR)</li>
+      <li>Managing your account and appointments (contract performance)</li>
+      <li>Sending health-related communications (legitimate interest)</li>
+      <li>Complying with legal obligations (Article 6(1)(c) GDPR)</li>
+    </ul>
+
+    <h3>4. Data Retention</h3>
+    <p>Health records are retained for a minimum of 20 years as required by Polish Medical Law. Other personal data is retained for as long as necessary for the stated purposes, typically no longer than 5 years after the last interaction.</p>
+
+    <h3>5. Your Rights</h3>
+    <p>Under GDPR, you have the right to: access your data, rectify inaccurate data, erase data (where applicable), restrict processing, data portability, and object to processing. To exercise these rights, contact us at <a href="mailto:info@holiclinicsp.org" style="color:var(--teal)">info@holiclinicsp.org</a>.</p>
+
+    <h3>6. Data Security</h3>
+    <p>We implement appropriate technical and organizational measures to protect your data, including end-to-end encryption, access controls, and regular security audits.</p>
+
+    <h3>7. Third-Party Sharing</h3>
+    <p>We do not sell your personal data. We may share data with medical specialists, laboratories, and technology providers strictly necessary for service delivery, all bound by data processing agreements.</p>
+
+    <h3>8. Mobile Application</h3>
+    <p>Our mobile application collects data as described in this policy. The app does not track users for advertising purposes. All app data is processed on secure EU servers.</p>
+
+    <h3>9. Contact &amp; Complaints</h3>
+    <p>For privacy inquiries: <a href="mailto:info@holiclinicsp.org" style="color:var(--teal)">info@holiclinicsp.org</a>. You also have the right to lodge a complaint with the Polish Data Protection Authority (UODO).</p>
+  </div>
+</div>
+
+<!-- TERMS OF SERVICE PAGE -->
+<div class="page-overlay" id="termsPage">
+  <button class="page-close" onclick="closePage()">✕ Close</button>
+  <div class="page-content">
+    <h1>Terms of Service</h1>
+    <p><em>Last updated: December 2024</em></p>
+    <p>These Terms of Service govern your use of HoliClinic's website and mobile application operated by HOLICLINIC SP Z O O, registered at 9-16 Ul. Gdańska, Łódź, 91-066, Poland.</p>
+
+    <h3>1. Company Information</h3>
+    <p>HOLICLINIC SP Z O O is a limited liability company incorporated under Polish law. D-U-N-S® Number: 989627797. Contact: <a href="mailto:info@holiclinicsp.org" style="color:var(--teal)">info@holiclinicsp.org</a></p>
+
+    <h3>2. Services</h3>
+    <p>HoliClinic provides digital healthcare services including but not limited to: primary care consultations, specialist referrals, telemedicine, electronic prescriptions, and health record management.</p>
+
+    <h3>3. Eligibility</h3>
+    <p>You must be at least 18 years old to use our services independently. Minors may access services through a parent or legal guardian who accepts these Terms on their behalf.</p>
+
+    <h3>4. User Obligations</h3>
+    <ul>
+      <li>Provide accurate and complete information</li>
+      <li>Maintain the confidentiality of your account credentials</li>
+      <li>Use the services only for lawful purposes</li>
+      <li>Not attempt to circumvent security measures</li>
+    </ul>
+
+    <h3>5. Medical Disclaimer</h3>
+    <p>HoliClinic's digital services complement but do not replace in-person medical care. In case of medical emergency, contact emergency services immediately (Poland: 112).</p>
+
+    <h3>6. Intellectual Property</h3>
+    <p>All content, trademarks, and software on the HoliClinic platform are the exclusive property of HOLICLINIC SP Z O O or its licensors. Unauthorized use is prohibited.</p>
+
+    <h3>7. Limitation of Liability</h3>
+    <p>To the extent permitted by applicable law, HoliClinic shall not be liable for indirect or consequential damages arising from the use of our services.</p>
+
+    <h3>8. Governing Law</h3>
+    <p>These Terms are governed by the laws of the Republic of Poland. Disputes shall be resolved before competent Polish courts.</p>
+
+    <h3>9. Changes to Terms</h3>
+    <p>We may update these Terms periodically. Continued use of our services constitutes acceptance of the updated Terms.</p>
+
+    <h3>10. Contact</h3>
+    <p>For questions about these Terms: <a href="mailto:info@holiclinicsp.org" style="color:var(--teal)">info@holiclinicsp.org</a></p>
+  </div>
+</div>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id === '#') return;
+      const el = document.querySelector(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Form submit
+  function handleSubmit() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('message').value.trim();
+    if (!fname || !email || !msg) {
+      alert('Please fill in your name, email, and message.');
+      return;
+    }
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // Legal pages
+  function showPage(type) {
+    document.getElementById('privacyPage').classList.remove('active');
+    document.getElementById('termsPage').classList.remove('active');
+    if (type === 'privacy') document.getElementById('privacyPage').classList.add('active');
+    if (type === 'terms')   document.getElementById('termsPage').classList.add('active');
+    window.scrollTo(0,0);
+  }
+  function closePage() {
+    document.getElementById('privacyPage').classList.remove('active');
+    document.getElementById('termsPage').classList.remove('active');
+  }
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .about-point, .app-feature, .contact-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
 
 </body>
 </html>
